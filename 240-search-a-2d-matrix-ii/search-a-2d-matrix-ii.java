@@ -8,13 +8,13 @@ class Solution {
             {
                 return true;
             }
-            else if(matrix[row][column]<target)
+            else if(matrix[row][column]>target)
             {
-                row++;
+                column--;
             }
             else
             {
-                column--;
+                row++;
             }
         }
         return false;
