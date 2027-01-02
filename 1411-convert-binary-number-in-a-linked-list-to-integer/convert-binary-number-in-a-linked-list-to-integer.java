@@ -11,14 +11,16 @@
 //Revise this this uses bit manipulators
 class Solution {
     public int getDecimalValue(ListNode head) {
-        ListNode temp=head;
+        ListNode temp = head;
         int decimal =0;
         while(temp!=null)
         {
-            int bit =temp.val;
-            decimal = (decimal<<1)|bit;
-            temp=temp.next;
+            int bit = temp.val;
+            decimal = decimal*2+bit;
+            temp = temp.next;
+
         }
         return decimal;
     }
+        
 }
