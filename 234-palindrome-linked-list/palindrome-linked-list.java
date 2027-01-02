@@ -18,7 +18,7 @@ class Solution {
              ListNode next = current.next;
              current.next = prev;
              prev = current;
-                current = next;
+            current = next;
         }
 
         return prev;
@@ -31,25 +31,20 @@ class Solution {
             slow = slow.next;
             fast = fast.next.next;
         }
+        ListNode firsthalf = head;
        
-        ListNode newhead = reverseLinkedList(slow);
-        ListNode first = head;
-        ListNode second = newhead;
-        while(second!=null)
+        ListNode secondhalf = reverseLinkedList(slow);
+        while(firsthalf!= slow && secondhalf!=null)
         {
-            if(first.val!=second.val)
+            if(firsthalf.val!=secondhalf.val)
             {
                 return false;
             }
-            first = first.next;
-            second = second.next;
-
+            firsthalf= firsthalf.next;
+            secondhalf = secondhalf.next;
+           
         }
-        reverseLinkedList(newhead);
         return true;
-    
-
-       
         
     }
 }
